@@ -64,5 +64,23 @@ check that the same files were used.
 
 ## Results
 
-Results will be reported in a separate commit after the analysis, whatever the outcome. The files
-listed above will not be changed; any deviation from the protocol will be logged with its reason.
+All 10,368 fits completed after the registration. The full report of every hypothesis is in
+[`stage3c/RESULTS_3C.md`](stage3c/RESULTS_3C.md); the numbers are in `stage3c/out/results_3c.json`.
+The registered files above are unchanged (tag `prereg-v1`).
+
+- **Primary: the certified floor (R7) was confirmed.** Floor claims that failed on the outer test folds
+  fell from 13.7% (19 of 139) to 1.1% (1 of 88); the source-bootstrap 95% interval of the difference was
+  −0.209 to −0.052 (C1). The smaller endpoint recall rose by 0.011 (0.004 to 0.018; C2), at a median
+  QWK cost of 0.000 and a largest cell cost of 0.021 (C3). The certified floor was also confirmed on
+  the tables reduced to 1,000 rows.
+- **Secondary: the certified threshold shift (R10)** was certified in 81% of the decisions (R7: 41%),
+  2 of its 175 claims failed (1.1%), and it raised the smaller endpoint recall over R7 by 0.105 (0.057 to
+  0.154). Its mean QWK was 0.313, against 0.340 for QWK selection; its largest cell cost relative to
+  R7 was 0.141, so its comparison with R3 on criteria C1–C3 failed on C3.
+- Two secondary predictions were not supported: V2b (weighted training lowered the recall of a rarest
+  endpoint in 4 of 128 comparisons, by at most 0.014) and H-PC2.
+
+**Deviation:** The assembly of the fitted blocks used `assemble_3c.py` instead of
+`run_3c.py assemble` ([`stage3c/DEVIATIONS_3C.md`](stage3c/DEVIATIONS_3C.md)). Single-precision
+probability rows were renormalized before the original objective scores. Argmax decisions, and therefore
+all selection rules, are unchanged.
